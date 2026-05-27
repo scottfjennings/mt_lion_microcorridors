@@ -1,0 +1,91 @@
+---
+title: "README"
+output: word_document
+date: "`r Sys.Date()`"
+---
+
+# Project Title
+
+
+## Overview
+
+This data summary/analysis is intended to help identify micro corridors for mountain lions moving through Sonoma County, California. We use telemetry data from GPS collared mountain lions, and follow the methods of Naidoo et al. 2022 to identify micro corridors. The overall objective is to support Sonoma County in implementing plans under State Assembly Bill 1889 (Room to Roam Act.)
+
+
+## Next steps  
+
+- test sensitivity across movement step definitions
+- test sensitivity across raster resolution
+- figure out dot product
+
+## Directory Structure and file description
+
+code/
+  1_create_steps.R
+  check_lion_steps.R
+  2_make_spatial_grid.R
+  3_intersect_steps_grid.R
+data/
+  raw_data/
+  processed_data/
+    lion_steps - output from 1_create_steps.R. first created late May 2026. this is the raw GPS fixes converted to steps
+    movement_step_thresholds - output from check_lion_steps.R. first created late May 2026. this is a helper data frame that allows looping over various combinations of min/max step length and max turning angle as the definition of what a movement step is. this is used in 3_intersect_steps_grid.R
+documents/
+  Lions_microcorridor_Prospectus.docx - fundraising document
+  mt lion connectivity.docx" - incomplete literature review          
+outputs/
+  figures/
+  maps/
+    raster/
+      test_micro_corridor.tif - first created 5-26-26 during initial code/workflow development. exported for import into ArcGIS. is temporary and should be deleted once full workflow is developed
+  model_objects/
+  tables/
+mt_lion_corridors.Rproj
+README.Rmd" 
+
+
+
+## Data
+
+- raw data sources
+    - raw gps fix data is downloaded from Inventa (may change to Movebank sometime in 2026). Initial general data cleaning is done in Projects/other_research/mt_lion_data_work/; see documentation there for more details.
+- processed data
+    - this workflow creates several intermediate processed data files. see brief descriptions in directory structure above and further notes in the scripts that create these files
+- no raw or processed data files are tracked in git
+ 
+
+
+## Workflow
+
+First, ensure initial data cleaning has been run/updated in Projects/other_research/mt_lion_data_work/
+
+Then, scripts in this project should be run in this order:
+1_create_steps.R
+    - saves intermediate data file to data/processed_data/lion_steps
+optionally: check_lion_steps.R 
+    - exploratory code to help decide step length and turn angle thresholds
+    - saves step length and turn angle thresholds to data/processed_data/movement_step_thresholds
+    - don't need to run this every time analysis is re-run
+2_make_spatial_grid.R
+3_intersect_steps_grid.R
+    - this includes defining what "movement" steps are based on step length and turn angle
+    - also includes accounting for collared lion density when calculating average number of steps through each raster cell
+4_calculate_dot_product.R
+5_summarise.R
+
+## Requirements
+
+List:
+- R version
+    - workflow intitially developed under R version 4.5.3 (2026-03-11 ucrt)
+- major packages
+    - tidyverse
+    - here
+    - terra
+    - sf
+- external software if needed
+
+
+
+## Contact
+sjennings@allhandsecology.org
